@@ -95,3 +95,45 @@
 .taskdetails-dot.unproductive {
   background: #e0b3ff;
 }
+
+
+.stop-btn {
+  margin-top: 40px;
+  background-color: #fca5a5; /* soft red variant */
+  border: none;
+
+  font-size: 28px;
+  font-weight: 400;
+  font-family: Inter, sans-serif;
+
+  border-radius: 5px;
+
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+
+  gap: 20px;
+  padding: 5px 10px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+/* Hover */
+.stop-btn:hover:not(:disabled) {
+  background-color: #f87171;
+  transform: translateY(-1px);
+}
+
+/* Active */
+.stop-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Disabled */
+.stop-btn:disabled {
+  background-color: #fecaca;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
