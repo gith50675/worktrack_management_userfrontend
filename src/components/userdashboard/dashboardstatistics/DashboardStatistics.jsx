@@ -8,7 +8,7 @@ const DashboardStatistics = () => {
   const notStarted = 10;
 
   const total = completed + inProgress + notStarted;
-
+// SGAGSHDJ
   // convert to percentages
   const completedPct = (completed / total) * 100;
   const inProgressPct = (inProgress / total) * 100;
