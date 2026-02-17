@@ -1,140 +1,159 @@
-.task-details-form {
-  width: 520px;
-  padding: 24px;
-  background: transparent;
-  font-family: "Inter", sans-serif;
-  
-}
-
-
-.task-title-input {
-  width: 100%;
-  height: 55px;
-  padding: 14px 18px;
-  font-size: 16px;
-  border-radius: 12px;
-  border: 1px solid #e2d4fa;
-  outline: none;
-  margin-bottom: 40px;
-}
-
-
-.form-group {
+.task-details-form-new {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 40px;
+  gap: 32px;
+  padding: 10px;
 }
 
-.form-group label {
-  font-size: 25px;
-  font-weight: 300;
+.section-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 12px;
+  font-family: 'Outfit', sans-serif;
 }
 
-
-.task-description {
-  height: 110px;
-  padding: 14px;
+.task-hero-title {
+  width: 100%;
+  padding: 12px 24px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid #1e293b;
   border-radius: 12px;
-  border: 1px solid #e2d4fa;
+  outline: none;
+  font-family: 'Outfit', sans-serif;
+}
+
+.task-description-box {
+  width: 100%;
+  min-height: 120px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #64748b;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   resize: none;
-  font-size: 14px;
-  color: #666;
+  outline: none;
 }
 
-
-.deadline-priority {
+.deadline-priority-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  gap: 40px;
 }
 
-
-.deadline-input {
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid #e2d4fa;
-  font-size: 14px;
-  background: #fff;
-  height: 50px;
-  width:250px;
+.deadline-group {
+  flex: 1;
 }
 
-
-.priority-section {
+.deadline-input-wrapper {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  padding: 12px 20px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 14px;
 }
 
-.priority-label {
-  font-size: 27px;
-  
+.cal-icon {
+  font-size: 18px;
+  color: #94a3b8;
 }
 
-.priority-pill {
-  padding: 6px 14px;
+.priority-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.priority-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  font-family: 'Outfit', sans-serif;
+}
+
+.priority-pill-new {
+  padding: 6px 18px;
   border-radius: 20px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.priority-pill.low {
-  background-color: #a7f3d0;
-  color: #065f46;
-}
-.form-group-last{
-      display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 40px;
- 
-
-}
-.form-group-last label{
-      font-size: 25px;
-  font-weight: 300;
-
+.priority-pill-new.high {
+  background: #fee2e2;
+  color: #ef4444;
 }
 
-.comment-icons{
-    display: flex;
-    gap: 30px;
-    text-align: center;
-    align-items: center;
-    justify-content: space-between;
-    
+.priority-pill-new.medium {
+  background: #dcfce7;
+  color: #10b981;
 }
-.icons{
-    border: none;
-    background:none;
-    cursor: pointer;
+
+.priority-pill-new.low {
+  background: #e2fce6;
+  color: #57d47c;
 }
-.attachments-icons{
-padding-top: 12px;
+
+/* Light green as per ref */
+
+.comments-section-new {
+  width: 100%;
 }
-.comment-box {
-  height: 90px;
-  padding: 12px;
+
+.comment-box-wrapper {
+  background: white;
+  border: 1px solid #cbd5e1;
   border-radius: 12px;
-  border: 1px solid #e2d4fa;
-  resize: none;
-  font-size: 14px;
+  overflow: hidden;
 }
 
-.comment-btn {
-  width: 110px;
-  margin-top: 10px;
-  padding: 10px 0;
-  border-radius: 10px;
+.comment-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 16px;
   border: none;
-  background: #8b5cf6;
-  color: #fff;
   font-size: 14px;
+  outline: none;
+  resize: none;
+}
+
+.comment-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+}
+
+.comment-post-btn {
+  background: #8b5cf6;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.comment-btn:hover {
-  background: #7c3aed;
+.comment-tools {
+  display: flex;
+  gap: 16px;
+  color: #94a3b8;
+  font-size: 18px;
+}
+
+.comment-tools svg {
+  cursor: pointer;
 }

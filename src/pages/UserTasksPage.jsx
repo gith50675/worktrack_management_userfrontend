@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import TaskNavbar from "../components/usertasks/tasknavbar/TaskNavbar";
-import TaskStatusCard from "../components/usertasks/taskstatuscard/TaskStatusCard";
+import TaskSummaryCards from "../components/usertasks/tasksummarycards/TaskSummaryCards";
+import TaskTable from "../components/usertasks/tasktable/TaskTable";
 import api from "../api/api";
+import "./UserTasksPage.css";
+import { HiPlus } from "react-icons/hi";
 
 const UserTasksPage = () => {
   const [tasks, setTasks] = useState([]);
@@ -12,7 +15,7 @@ const UserTasksPage = () => {
     try {
       setLoading(true);
 
-      const res = await api.get("/admin_app/user_task/", {
+      const res = await api.get("/admin_app/tasks/user/", {
         params: { search: query },
       });
 
@@ -34,17 +37,25 @@ const UserTasksPage = () => {
   }, [search]);
 
   return (
-    <>
-      {/* 🔍 Search bar */}
+    <div className="tasks-page-container animate-fade-in-long">
       <TaskNavbar onSearch={setSearch} />
 
-      {/* 🧾 Task list */}
-      {loading ? (
-        <p style={{ padding: "1rem" }}>Loading tasks...</p>
-      ) : (
-        <TaskStatusCard tasks={tasks} />
-      )}
-    </>
+      <div className="tasks-content-area animate-slide-up" style={{ animationDelay: '0.1s' }}>
+        <div className="tasks-header-section">
+          <h2>My tasks</h2>
+        </div>
+
+        <TaskSummaryCards />
+
+        {loading ? (
+          <div className="loading-state">
+            <p>Loading tasks...</p>
+          </div>
+        ) : (
+          <TaskTable tasks={tasks} />
+        )}
+      </div>
+    </div>
   );
 };
 

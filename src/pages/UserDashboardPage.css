@@ -1,40 +1,45 @@
-/* MAIN CONTENT AREA */
-.dashboard-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 24px;
-
-  margin-left: 300px; /* sidebar width */
-  padding: 24px;
-}
-
-/* LEFT COLUMN */
-.dashboard-left {
+.dashboard-page-container {
+  background-color: #fef7ff;
+  /* Very light lavender from design */
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 24px;
 }
 
-/* RIGHT COLUMN */
-.dashboard-right {
-  width: 100%;
+.dashboard-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 32px;
+  padding: 0 40px 40px;
 }
 
-/* ========================= */
-/* TABLET */
-/* ========================= */
-@media (max-width: 1024px) {
-  .dashboard-layout {
-    grid-template-columns: 1fr;
-    margin-left: 0;
+.dashboard-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (max-width: 1400px) {
+  .dashboard-content-grid {
+    grid-template-columns: 1fr 350px;
+    gap: 24px;
+    padding: 0 24px 32px;
   }
 }
 
-/* ========================= */
-/* MOBILE */
-/* ========================= */
+@media (max-width: 1100px) {
+  .dashboard-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-side-column {
+    display: block;
+  }
+}
+
 @media (max-width: 600px) {
-  .dashboard-layout {
-    padding: 16px;
+  .dashboard-content-grid {
+    padding: 20px;
+    gap: 20px;
   }
 }

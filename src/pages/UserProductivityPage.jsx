@@ -4,23 +4,24 @@ import StatusCard from '../components/userproductivity/prductivitystatuscard/Sta
 import AllTasks from '../components/userproductivity/productivityallTasks/AllTasks'
 import ProductivityChart from '../components/userproductivity/productivitychart/ProductivityChart'
 import ApplicationUsage from '../components/userproductivity/applicationusage/ApplicationUsage'
+import "./UserProductivityPage.css";
 
 const UserProductivityPage = () => {
   return (
-    <div>
-      
-      <ProductivityNavbar/>
-      <StatusCard/>
-      <div style={{display:"flex",justifyContent:"space-between",margin:'20px 55px'}}>
-        <div><AllTasks/></div>
-        <div>
-          <div><ProductivityChart/></div>
-          <div><ApplicationUsage/></div>
+    <div className="productivity-page-container animate-fade-in-long">
+      <ProductivityNavbar />
+      <div className="productivity-content-area">
+        <StatusCard />
+        <div className="productivity-main-layout">
+          <div className="productivity-left-column animate-slide-up" style={{ animationDelay: '0.1s' }}>
+            <AllTasks />
+          </div>
+          <div className="productivity-right-column animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            <ProductivityChart />
+            <ApplicationUsage />
+          </div>
         </div>
-
       </div>
-      
-
     </div>
   )
 }

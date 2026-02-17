@@ -15,11 +15,11 @@ const DashboardCard = () => {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        
+
         // Fetch Projects and Tasks in parallel
         const [projRes, taskRes] = await Promise.all([
-          api.get("/admin_app/total_projects_by_users"),
-          api.get("/admin_app/task_summary") // Or your specific summary endpoint
+          api.get("/admin_app/projects/total-by-user/"),
+          api.get("/admin_app/tasks/summary/")
         ]);
 
         setStats({
@@ -39,10 +39,10 @@ const DashboardCard = () => {
   }, []);
 
   const cards = [
-    { title: "Number of Projects", icon: "/icons/projects.svg", count: stats.projects, class: "blue" },
-    { title: "Number of Tasks", icon: "/icons/tasks.svg", count: stats.tasks, class: "purple" },
-    { title: "Unfinished Tasks", icon: "/icons/unfinished.svg", count: stats.unfinished, class: "orange" },
-    { title: "Completed Tasks", icon: "/icons/completed.svg", count: stats.completed, class: "green" },
+    { title: "Number of Projects", icon: "no of project user.svg", count: stats.projects, class: "blue" },
+    { title: "Number of Tasks", icon: "no of tasks user.svg", count: stats.tasks, class: "purple" },
+    { title: "Unfinished Tasks", icon: "un finished user icon.svg", count: stats.unfinished, class: "orange" },
+    { title: "Completed Tasks", icon: "completed task user.svg", count: stats.completed, class: "green" },
   ];
 
   if (loading) return <div className="loading-text">Updating Dashboard...</div>;

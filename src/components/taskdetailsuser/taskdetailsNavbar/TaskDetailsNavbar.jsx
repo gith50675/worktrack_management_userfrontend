@@ -1,25 +1,26 @@
-import React from 'react'
-import "./TaskDetailsNavbar.css"
-import { CiSearch } from 'react-icons/ci'
+import React from 'react';
+import './TaskDetailsNavbar.css';
+import { FiSearch } from 'react-icons/fi';
 
 const TaskDetailsNavbar = () => {
   return (
-    <div>
-        <nav className="dashboard-navbar">
-            <div className="dashboard-title">Task <span>TaskDetails</span></div>
-      
-            <div className="search-box">
-              <CiSearch className="search-icon" />
-              <input
-                className="search-input"
-                type="text"
-                placeholder="Start Searching Here..."
-              />
-            </div>
-        </nav>
-      
-    </div>
-  )
-}
+    <nav className="task-details-nav">
+      <div className="breadcrumb-area">
+        <span className="breadcrumb-parent">Tasks</span>
+        <span className="breadcrumb-separator">&gt;</span>
+        <span className="breadcrumb-current">Task Details (Redesign Active)</span>
+      </div>
 
-export default TaskDetailsNavbar
+      <div className="search-box-centered">
+        <FiSearch className="search-icon" />
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Start Searching Here..."
+        />
+      </div>
+    </nav>
+  );
+};
+
+export default TaskDetailsNavbar;

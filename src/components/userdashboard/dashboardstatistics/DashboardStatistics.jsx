@@ -8,7 +8,7 @@ const DashboardStatistics = () => {
   const notStarted = 10;
 
   const total = completed + inProgress + notStarted;
-// SGAGSHDJ
+
   // convert to percentages
   const completedPct = (completed / total) * 100;
   const inProgressPct = (inProgress / total) * 100;
@@ -42,8 +42,8 @@ const DashboardStatistics = () => {
           className="donut-chart"
           style={{
             background: `conic-gradient(
-              #a855f7 0% ${completedPct}%,
-              #6366f1 ${completedPct}% ${completedPct + inProgressPct}%,
+              #c084fc 0% ${completedPct}%,
+              #8b5cf6 ${completedPct}% ${completedPct + inProgressPct}%,
               #e9d5ff ${completedPct + inProgressPct}% 100%
             )`,
           }}

@@ -1,4 +1,3 @@
-
 .signupmain {
   min-height: 100vh;
   background: linear-gradient(to right, #ffffff 40%, #e1b4f0 40%);
@@ -15,15 +14,17 @@
   display: flex;
   position: relative;
   align-items: center;
-  justify-content: center;   /* NEW: center the whole block */
+  justify-content: center;
+  /* NEW: center the whole block */
   gap: 0;
-  margin-left: 0;            /* CHANGED: remove hard left shift */
+  margin-left: 0;
+  /* CHANGED: remove hard left shift */
 }
 
 
 
 .signup-left-section {
-  flex: 0 0 420px;        
+  flex: 0 0 420px;
   height: 520px;
   background: linear-gradient(to top right, #e8cbf2, #e6b6f6, #e399fc);
   border-radius: 22px;
@@ -40,12 +41,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 340px;      /* a bit taller so the logo can breathe */
+  height: 340px;
+  /* a bit taller so the logo can breathe */
 }
 
 
 .signup-logo-box .tron-logo {
-  width: 260px;       
+  width: 260px;
   height: 250px;
   object-fit: contain;
   display: block;
@@ -58,10 +60,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-left: -180px;   
+  margin-left: -180px;
   z-index: 2;
   pointer-events: auto;
-  
+
 }
 
 
@@ -71,7 +73,7 @@
   border-radius: 18px;
   padding: 36px 48px;
   box-sizing: border-box;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
   min-height: 420px;
 }
 
@@ -82,6 +84,7 @@
   align-items: baseline;
   margin-bottom: 18px;
 }
+
 .signup-login-and-signup p {
   margin: 0;
   padding: 0;
@@ -90,11 +93,13 @@
   color: #9b9b9b;
   cursor: pointer;
 }
+
 .signup-login-and-signup .signupname {
-  color: #44204d; 
+  color: #44204d;
   position: relative;
   font-weight: 600;
 }
+
 .signup-login-and-signup .signupname::after {
   content: "";
   display: block;
@@ -104,7 +109,8 @@
   margin: 6px auto 0;
   border-radius: 3px;
 }
-.signup-login-and-signup a{
+
+.signup-login-and-signup a {
   text-decoration: none;
 }
 
@@ -132,11 +138,11 @@
 
 
 
-.signup-form-card form > .signup-label + .signup-input{
+.signup-form-card form>.signup-label+.signup-input {
   margin-bottom: 6px;
 }
 
-.signup-form-card form > * {
+.signup-form-card form>* {
   margin-bottom: 12px;
 }
 
@@ -154,6 +160,7 @@
   transition: transform .12s ease;
   display: block;
 }
+
 .signupbutton:hover {
   transform: translateY(-2px);
 
@@ -164,15 +171,18 @@
     flex-direction: column;
     align-items: center;
   }
+
   .signup-left-section {
     width: 80%;
     margin-bottom: 24px;
     height: 360px;
   }
+
   .signup-right-section {
     margin-left: 0;
     width: 90%;
   }
+
   .signup-form-card {
     width: 90%;
     padding: 28px;

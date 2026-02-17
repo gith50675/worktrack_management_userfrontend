@@ -1,28 +1,29 @@
 import React, { useEffect, useState } from "react";
 import "./DashboardProject.css";
 import { useNavigate } from "react-router-dom";
+import api from "../../../api/api";
+import { HiOutlineArrowSmRight } from "react-icons/hi";
 
 const DashboardProject = () => {
   const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/admin_app/view-projects/")
-      .then(res => res.json())
-      .then(data => setProjects(data.id))   // your backend sends list as "id"
+    api.get("/admin_app/projects/")
+      .then(res => setProjects(res.data.projects || []))
       .catch(err => console.log(err));
   }, []);
 
   return (
     <div className="dashboard-project-card">
       <div className="dashboard-project-header">
-        <p>Project</p>
-        <span
-          onClick={() => navigate("/project")}
+        <p>Active Projects</p>
+        <div
           className="dashboard-project-arrow"
+          onClick={() => navigate("/project")}
         >
-          <img src="arrow.svg" alt="" />
-        </span>
+          <HiOutlineArrowSmRight size={18} color="#64748b" />
+        </div>
       </div>
 
       {projects.map((project, index) => (

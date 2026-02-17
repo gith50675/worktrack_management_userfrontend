@@ -18,45 +18,45 @@ const Login = () => {
     const { name, value } = e.target;
     setFormData((p) => ({ ...p, [name]: value }));
   };
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  if (!formData.email || !formData.password) {
-    toast.error("Please fill both fields");
-    return;
-  }
+    if (!formData.email || !formData.password) {
+      toast.error("Please fill both fields");
+      return;
+    }
 
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    // 🔑 clear old tokens
-    localStorage.removeItem("access");
-    localStorage.removeItem("refresh");
+      // 🔑 clear old tokens
+      localStorage.removeItem("access");
+      localStorage.removeItem("refresh");
 
-    const res = await api.post(
-      "/admin_app/user_login",
-      formData,
-      { skipAuth: true }
-    );
+      const res = await api.post(
+        "/admin_app/user_login/",
+        formData,
+        { skipAuth: true }
+      );
 
-    localStorage.setItem("access", res.data.access);
-    localStorage.setItem("refresh", res.data.refresh);
+      localStorage.setItem("access", res.data.access);
+      localStorage.setItem("refresh", res.data.refresh);
 
-    toast.success("Login successful");
+      toast.success("Login successful");
 
-    // ✅ CORRECT REDIRECT
-    navigate("/", { replace: true });
+      // ✅ CORRECT REDIRECT
+      navigate("/", { replace: true });
 
-  } catch (err) {
-    const msg =
-      err.response?.data?.error ||
-      err.response?.data?.detail ||
-      "Login failed";
-    toast.error(msg);
-  } finally {
-    setLoading(false);
-  }
-};
+    } catch (err) {
+      const msg =
+        err.response?.data?.error ||
+        err.response?.data?.detail ||
+        "Login failed";
+      toast.error(msg);
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   return (

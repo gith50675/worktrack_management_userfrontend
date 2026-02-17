@@ -1,0 +1,26 @@
+.task-details-page-wrapper {
+    background-color: #f1eaff;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+.task-details-content {
+    padding: 0 40px;
+}
+
+.task-details-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.task-form-pane {
+    background: transparent;
+}
+
+.task-stats-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}

@@ -1,22 +1,19 @@
 import React, { useEffect, useState } from "react";
 import api from "../../../api/api";
 import "./TDProductivityChart.css";
+import { FiPlayCircle, FiPauseCircle } from "react-icons/fi";
+import { toast } from "react-hot-toast";
 
 const TDProductivityChart = ({ taskId }) => {
   const [running, setRunning] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  // ⏱ Auto-resume on page load
   useEffect(() => {
     if (!taskId) return;
-
     const checkRunningSession = async () => {
       try {
-        const res = await api.get(
-          `/admin_app/tasks/${taskId}/running/`
-        );
-
+        const res = await api.get(`/admin_app/tasks/${taskId}/running/`);
         if (res.data.running) {
           setRunning(true);
           setSeconds(res.data.elapsed_seconds);
@@ -25,20 +22,16 @@ const TDProductivityChart = ({ taskId }) => {
         console.error("Auto-resume failed", err);
       }
     };
-
     checkRunningSession();
   }, [taskId]);
 
-  // Timer tick
   useEffect(() => {
     let interval = null;
-
     if (running) {
       interval = setInterval(() => {
         setSeconds(prev => prev + 1);
       }, 1000);
     }
-
     return () => clearInterval(interval);
   }, [running]);
 
@@ -47,8 +40,10 @@ const TDProductivityChart = ({ taskId }) => {
     try {
       await api.post(`/admin_app/tasks/${taskId}/start/`);
       setRunning(true);
+      toast.success("Task started! Go get 'em! 🚀");
     } catch (err) {
-      alert(err.response?.data?.error || "Failed to start task");
+      console.error(err);
+      toast.error("Failed to start task.");
     } finally {
       setLoading(false);
     }
@@ -57,54 +52,73 @@ const TDProductivityChart = ({ taskId }) => {
   const stopTask = async () => {
     setLoading(true);
     try {
-      const res = await api.post(`/admin_app/tasks/${taskId}/stop/`);
+      const workedTime = formatTime(seconds);
+      await api.post(`/admin_app/tasks/${taskId}/stop/`);
       setRunning(false);
+      toast.success(`Task Stopped! Total time worked: ${workedTime}`, {
+        duration: 5000,
+        icon: '⏱️',
+      });
       setSeconds(0);
-      alert(`Worked ${res.data.duration_seconds} seconds`);
     } catch (err) {
-      alert(err.response?.data?.error || "Failed to stop task");
+      console.error(err);
+      toast.error("Failed to stop task properly.");
     } finally {
       setLoading(false);
     }
   };
 
-  const formatTime = secs =>
-    new Date(secs * 1000).toISOString().substring(11, 19);
+  const formatTime = (secs) => {
+    const hours = Math.floor(secs / 3600);
+    const minutes = Math.floor((secs % 3600) / 60);
+    const remainingSeconds = secs % 60;
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
 
   return (
-    <>
-      <div className="task-controls">
-        <button
-          className="start-btn"
-          onClick={startTask}
-          disabled={running || loading}
-        >
-          Start
-        </button>
+    <div className="productivity-column-wrapper">
+      <button
+        className={`task-play-btn ${running ? 'running' : ''}`}
+        onClick={running ? stopTask : startTask}
+        disabled={loading}
+      >
+        <span>{running ? "Stop" : "Start"}</span>
+        {running ? <FiPauseCircle /> : <FiPlayCircle />}
+      </button>
 
-        <button
-          className="stop-btn"
-          onClick={stopTask}
-          disabled={!running || loading}
-        >
-          Stop
-        </button>
-      </div>
+      <div className="productivity-card-new">
+        <h4 className="card-title">Productivity</h4>
 
-      <div className="taskdetails-card">
-        <h3 className="productivity-title">Productivity</h3>
-
-        <div className="taskdetails-body">
-          <div className="taskdetails-donut-wrapper">
-            <div className="donut"></div>
+        <div className="chart-content">
+          <div className="donut-chart-container">
+            <svg viewBox="0 0 100 100" className="donut-svg">
+              <circle className="donut-segment productive" cx="50" cy="50" r="40" strokeDasharray="40 60" strokeDashoffset="25"></circle>
+              <circle className="donut-segment neutral" cx="50" cy="50" r="40" strokeDasharray="30 70" strokeDashoffset="85"></circle>
+              <circle className="donut-segment unproductive" cx="50" cy="50" r="40" strokeDasharray="30 70" strokeDashoffset="55"></circle>
+            </svg>
           </div>
 
-          <div className="taskdetails-legend">
-            <div>Timer: {formatTime(seconds)}</div>
+          <div className="chart-legend">
+            <div className="legend-timer">
+              <span className="timer-label">Timer:</span>
+              <span className="timer-value">{formatTime(seconds)}</span>
+            </div>
+            <div className="legend-item">
+              <span className="dot productive"></span>
+              <span className="label">Productive 40%</span>
+            </div>
+            <div className="legend-item">
+              <span className="dot neutral"></span>
+              <span className="label">Neutral 30%</span>
+            </div>
+            <div className="legend-item">
+              <span className="dot unproductive"></span>
+              <span className="label">Unproductive 30%</span>
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

@@ -1,33 +1,64 @@
 .employee-status-space {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 16px;
-  margin-left: 30px;
-  margin-right: 30px;
+  gap: 24px;
+  margin-bottom: 0;
 }
 
 .employee-status-card {
-  background-color: #faf4fc;
-  width: 200px;
-  padding: 18px 20px;
-  border-radius: 12px;
-  margin-top: 4px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  width: 240px;
+  padding: 24px;
+  border-radius: var(--radius-standard);
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+.employee-status-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.employee-status-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--primary-purple);
 }
 
 .stats_name {
-  font-weight: 400;
-  font-size: 20px;
-  font-family: inter;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .numbers {
-  font-weight: 400;
-  font-size: 40px;
-  font-family: inter;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--text-dark);
+  font-family: 'Outfit', sans-serif;
+}
+
+@media (max-width: 1024px) {
+  .employee-status-space {
+    margin-left: 0;
+    padding: 20px;
+  }
 }

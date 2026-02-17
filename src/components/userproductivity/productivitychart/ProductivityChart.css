@@ -1,29 +1,49 @@
+.productivity-chart-wrapper {
+  margin-bottom: 32px;
+}
+
 .productivity-card {
-  background: #f8eaff;
-  border-radius: 18px;
-  padding: 20px;
-  width: 340px;
-  font-family: Inter, sans-serif;
-  margin-top: 35px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-standard);
+  padding: 32px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+.productivity-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
 }
 
 .productivity-title {
-  font-size: 18.71px;
-  font-weight: 500;
-  font-style: medium;
-  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  font-family: 'Outfit', sans-serif;
 }
 
 .productivity-body {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 32px;
 }
 
 /* Donut chart */
 .donut-wrapper {
-  width: 150px;
-  height: 150px;
+  width: 160px;
+  height: 160px;
   position: relative;
 }
 
@@ -31,50 +51,49 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: conic-gradient(
-    #c77dff 0% 40%,
-    #9d4edd 40% 70%,
-    #e0b3ff 70% 100%
-  );
   position: relative;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
 }
 
 .donut::after {
   content: "";
   position: absolute;
   inset: 35px;
-  background: #f8eaff;
+  background: var(--bg-card);
   border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 /* Legend */
 .legend {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   font-size: 14px;
+  color: var(--text-main);
+  font-weight: 500;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
 }
 
 .dot.productive {
-  background: #c77dff;
+  background: #8b5cf6;
 }
 
 .dot.neutral {
-  background: #9d4edd;
+  background: #3b82f6;
 }
 
 .dot.unproductive {
-  background: #e0b3ff;
+  background: #e5e7eb;
 }
