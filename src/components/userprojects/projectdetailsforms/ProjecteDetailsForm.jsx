@@ -9,7 +9,7 @@ const ProjecteDetailsForm = () => {
   useEffect(() => {
     if (!id) return;
 
-    fetch(`http://127.0.0.1:8000/admin_app/view-project/${id}/`)
+    fetch(`https://worktrack-management-backend.onrender.com/admin_app/view-project/${id}/`)
       .then(res => res.json())
       .then(res => {
         if (res.project) setProject(res.project);
